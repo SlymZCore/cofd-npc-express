@@ -7,7 +7,56 @@ import { generateNPC, ID } from "./generate.mjs";
 import { resolveCompendiumItems } from "./compendium.mjs";
 
 const escape = value => foundry.utils.escapeHTML(String(value));
+const SUPPORTED_ACTOR_TYPES = new Set(["character", "ephemeral", "simple_antagonist", "brief_nightmare"]);
+const ACTOR_TYPE_NATURES = {
+  character: ["mortal", "hunter", "wolfblooded", "ghoul", "werewolf", "vampire", "mage", "demon"],
+  ephemeral: ["spirit", "ghost", "angel"],
+  simple_antagonist: ["mortal"],
+  brief_nightmare: ["nightmare"]
+};
 let dialogOpen = false;
+
+function naturesForActorType(actorType) {
+  if (!actorType) return NATURES;
+  const allowed = ACTOR_TYPE_NATURES[actorType] ?? [];
+  return Object.fromEntries(allowed.filter(id => Object.hasOwn(NATURES, id)).map(id => [id, NATURES[id]]));
+}
+
+function tiersForActorType(nature, actorType) {
+  const options = powerOptionsFor(nature);
+  if (actorType === "character" && nature === "mortal") {
+    return Object.fromEntries(Object.entries(options).filter(([id]) => id !== "extra"));
+  }
+  if (actorType === "simple_antagonist") {
+    return Object.hasOwn(options, "extra") ? { extra: options.extra } : {};
+  }
+  return options;
+}
+
+function defaultTierFor(nature, actorType, preferred) {
+  const options = tiersForActorType(nature, actorType);
+  if (preferred && Object.hasOwn(options, preferred)) return preferred;
+  if (Object.hasOwn(options, "extra")) return "extra";
+  return Object.keys(options)[0];
+}
+
+function initialOptionsFor(targetActor) {
+  const allowedNatures = naturesForActorType(targetActor?.type);
+  const candidates = [
+    targetActor?.flags?.[ID]?.nature,
+    targetActor?.system?.characterVariant,
+    targetActor?.system?.characterType
+  ];
+  const nature = candidates.find(id => id && Object.hasOwn(allowedNatures, id)) ?? Object.keys(allowedNatures)[0];
+  const tier = defaultTierFor(nature, targetActor?.type, targetActor?.flags?.[ID]?.tier);
+  const savedArchetype = targetActor?.flags?.[ID]?.archetype;
+  const archetype = savedArchetype && Object.hasOwn(archetypesFor(nature), savedArchetype)
+    ? savedArchetype : defaultArchetype(nature);
+  const savedOrigin = targetActor?.flags?.[ID]?.nameOrigin;
+  const nameOrigin = savedOrigin && Object.hasOwn(NAME_ORIGINS, savedOrigin) ? savedOrigin : "auto";
+  const name = targetActor ? targetActor.name : "";
+  return { nature, tier, archetype, nameOrigin, name };
+}
 
 function formatPool(pool) {
   return pool.value === 0 ? "dé de chance" : `${pool.value} dés`;
@@ -121,27 +170,81 @@ export async function createNPC(options = {}) {
   }
 }
 
-async function openGenerator() {
+export async function applyNPC(actor, options = {}) {
+  if (!game.user.isGM) throw new Error("La génération de PNJ est réservée au MJ.");
+  if (!actor || !SUPPORTED_ACTOR_TYPES.has(actor.type)) {
+    throw new Error("Type de fiche non pris en charge par PNJ Express.");
+  }
+  if (!actor.canUserModify?.(game.user, "update") && !actor.isOwner) {
+    throw new Error("Droits insuffisants pour modifier cette fiche.");
+  }
+  const preview = generateNPC(options);
+  const { actor: source, summary } = preview;
+  if (source.type !== actor.type) {
+    throw new Error("Ce choix nécessite un autre type de fiche Foundry.");
+  }
+  const resolvedItems = await resolveCompendiumItems(source);
+  const blankSystem = new CONFIG.Actor.documentClass({ name: source.name, type: actor.type }).toObject().system;
+  const system = foundry.utils.mergeObject(blankSystem, source.system, { inplace: false });
+  system.description = `<p>${escape(NATURES[options.nature ?? "mortal"])} · ${escape(summary.motive ?? summary.note)}</p>`;
+  const oldName = actor.name;
+  const initialUpdate = {
+    name: source.name,
+    system,
+    [`flags.==${ID}`]: source.flags[ID]
+  };
+  if (!actor.isToken && actor.prototypeToken?.name === oldName && source.name !== oldName) {
+    initialUpdate["prototypeToken.name"] = source.name;
+  }
+  await actor.update(initialUpdate);
+  const existingIds = actor.items.map(item => item.id);
+  if (existingIds.length) await actor.deleteEmbeddedDocuments("Item", existingIds);
+  if (resolvedItems.length) await actor.createEmbeddedDocuments("Item", resolvedItems);
+  if (source.flags[ID].nature === "werewolf") await actor.createWerewolfForms();
+  const derived = actor.system.derivedTraits;
+  const max = derived?.health?.final;
+  if (!Number.isInteger(max) || max < 1) throw new Error("Le système mta n’a pas calculé une Santé valide.");
+  summary.defense = derived.defense.final;
+  summary.initiative = derived.initiativeMod.final;
+  source.system.health = { max, value: max, lethal: max, aggravated: max };
+  await actor.update({
+    "system.health": source.system.health,
+    "system.notes": gmNotes(preview),
+    [`flags.${ID}.summary`]: summary
+  });
+  return actor;
+}
+
+async function openGenerator(targetActor = null) {
   if (dialogOpen || !game.user.isGM) return;
   dialogOpen = true;
   try {
+    const actorType = targetActor?.type ?? null;
+    const initial = initialOptionsFor(targetActor);
+    const natures = naturesForActorType(actorType);
+    const tiers = tiersForActorType(initial.nature, actorType);
+    const namePlaceholder = targetActor ? "Laisser vide pour un nom aléatoire" : "Nom automatique";
+    const hint = targetActor
+      ? `<p class="cofd-npc-hint">Remplace les traits, objets et notes de cette fiche (le portrait et le token sont conservés).</p>`
+      : "";
     let seed = Math.floor(Math.random() * 4294967296);
     const choice = await foundry.applications.api.DialogV2.wait({
-      window: { title: "PNJ Express" },
+      window: { title: targetActor ? `PNJ Express — ${targetActor.name}` : "PNJ Express" },
       position: { width: 580 },
       classes: ["cofd-npc-express"],
       rejectClose: false,
       content: `
-        ${select("Nature", "nature", optionsContent(NATURES, "mortal"))}
-        ${select("Puissance", "tier", optionsContent(powerOptionsFor("mortal"), "extra"))}
-        ${select(GROUP_FIELD_LABELS.mortal, "archetypeFamily", familyOptions("mortal"))}
-        ${select("Archétype", "archetype", groupedOptions(archetypeGroupsFor("mortal"), defaultArchetype("mortal")))}
-        ${select("Origine du nom", "nameOrigin", optionsContent(NAME_ORIGINS, "auto"))}
-        <label class="form-group"><span>Nom (facultatif)</span><input name="name" type="text" maxlength="100" placeholder="Nom automatique"></label>
+        ${hint}
+        ${select("Nature", "nature", optionsContent(natures, initial.nature))}
+        ${select("Puissance", "tier", optionsContent(tiers, initial.tier))}
+        ${select(GROUP_FIELD_LABELS[initial.nature] ?? "Famille d’archétypes", "archetypeFamily", familyOptions(initial.nature))}
+        ${select("Archétype", "archetype", groupedOptions(archetypeGroupsFor(initial.nature), initial.archetype))}
+        ${select("Origine du nom", "nameOrigin", optionsContent(NAME_ORIGINS, initial.nameOrigin))}
+        <label class="form-group"><span>Nom (facultatif)</span><input name="name" type="text" maxlength="100" value="${escape(initial.name)}" placeholder="${namePlaceholder}"></label>
         <button type="button" class="cofd-npc-variant"><i class="fa-solid fa-shuffle" inert></i> Autre variante</button>
         <section class="cofd-npc-preview" aria-live="polite"></section>`,
       buttons: [
-        { action: "create", label: "Créer", default: true, callback: (_event, button) => ({ ...readOptions(button.form), seed }) },
+        { action: "create", label: targetActor ? "Appliquer" : "Créer", default: true, callback: (_event, button) => ({ ...readOptions(button.form), seed }) },
         { action: "cancel", label: "Annuler" }
       ],
       render: (_event, dialog) => {
@@ -156,8 +259,8 @@ async function openGenerator() {
           preview.innerHTML = summaryContent(generateNPC({ ...readOptions(form), seed }));
         };
         nature.addEventListener("change", () => {
-          const powers = powerOptionsFor(nature.value);
-          tier.innerHTML = optionsContent(powers, Object.hasOwn(powers, tier.value) ? tier.value : "extra");
+          const powers = tiersForActorType(nature.value, actorType);
+          tier.innerHTML = optionsContent(powers, defaultTierFor(nature.value, actorType, tier.value));
           family.innerHTML = familyOptions(nature.value);
           familyLabel.textContent = GROUP_FIELD_LABELS[nature.value] ?? "Famille d’archétypes";
           archetype.innerHTML = groupedOptions(archetypeGroupsFor(nature.value), defaultArchetype(nature.value));
@@ -174,12 +277,77 @@ async function openGenerator() {
       }
     });
     if (!choice || typeof choice !== "object") return;
-    const actor = await createNPC(choice);
-    ui.notifications.info(`PNJ créé : ${actor.name}`);
-    actor.sheet.render(true);
+    if (targetActor) {
+      const actor = await applyNPC(targetActor, choice);
+      ui.notifications.info(`PNJ mis à jour : ${actor.name}`);
+    } else {
+      const actor = await createNPC(choice);
+      ui.notifications.info(`PNJ créé : ${actor.name}`);
+      actor.sheet.render(true);
+    }
   } finally {
     dialogOpen = false;
   }
+}
+
+function getActorFromApp(app) {
+  if (app?.actor?.documentName === "Actor") return app.actor;
+  if (app?.document?.documentName === "Actor") return app.document;
+  if (app?.object?.documentName === "Actor") return app.object;
+  return null;
+}
+
+function rootElement(value) {
+  if (!value) return null;
+  if (value instanceof HTMLElement) return value;
+  if (value[0] instanceof HTMLElement) return value[0];
+  return null;
+}
+
+function findHeader(app, renderedElement) {
+  if (app?.window?.header instanceof HTMLElement) return app.window.header;
+  const appRoot = rootElement(app?.element);
+  if (appRoot) {
+    const header = appRoot.querySelector(".window-header");
+    if (header) return header;
+  }
+  const renderRoot = rootElement(renderedElement);
+  if (renderRoot) {
+    const localHeader = renderRoot.querySelector(".window-header");
+    if (localHeader) return localHeader;
+    const windowApp = renderRoot.closest(".window-app, .application");
+    const parentHeader = windowApp?.querySelector(".window-header");
+    if (parentHeader) return parentHeader;
+  }
+  return null;
+}
+
+function injectSheetButton(app, renderedElement) {
+  if (!game.user.isGM) return;
+  const actor = getActorFromApp(app);
+  if (!actor || !SUPPORTED_ACTOR_TYPES.has(actor.type)) return;
+  if (app?.isEditable === false) return;
+  if (!actor.canUserModify?.(game.user, "update") && !actor.isOwner) return;
+  const header = findHeader(app, renderedElement);
+  if (!header || header.querySelector(".cofd-npc-sheet-button")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "cofd-npc-sheet-button";
+  button.title = "PNJ Express — Générer sur cette fiche";
+  button.dataset.tooltip = "PNJ Express — Générer sur cette fiche";
+  button.setAttribute("aria-label", "PNJ Express — Générer sur cette fiche");
+  button.innerHTML = '<i class="fa-solid fa-bolt" inert></i>';
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    openGenerator(actor).catch(error => {
+      console.error(ID, error);
+      ui.notifications.error(error.message);
+    });
+  });
+  const closeButton = header.querySelector("button[data-action='close'], .close, [data-action='close']");
+  if (closeButton?.parentElement === header) header.insertBefore(button, closeButton);
+  else header.append(button);
 }
 
 function injectButton(_directory, html) {
@@ -199,8 +367,16 @@ function injectButton(_directory, html) {
 
 function init() {
   if (game.system.id !== "mta") return;
-  game.modules.get(ID).api = { generateNPC, createNPC, archetypesFor, powerOptionsFor, nameOrigins: NAME_ORIGINS, open: openGenerator };
+  game.modules.get(ID).api = { generateNPC, createNPC, applyNPC, archetypesFor, powerOptionsFor, nameOrigins: NAME_ORIGINS, open: openGenerator };
   Hooks.on("renderActorDirectory", injectButton);
+  Hooks.on("renderActorSheet", injectSheetButton);
+  Hooks.on("renderActorSheetV2", injectSheetButton);
+  Hooks.on("renderApplicationV1", (app, html) => {
+    if (getActorFromApp(app)) injectSheetButton(app, html);
+  });
+  Hooks.on("renderApplicationV2", (app, element) => {
+    if (getActorFromApp(app)) injectSheetButton(app, element);
+  });
 }
 
 if (game.ready) init();

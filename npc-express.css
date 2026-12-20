@@ -17,3 +17,41 @@
 .cofd-npc-open {
   flex-basis: 100%;
 }
+
+.cofd-npc-express .cofd-npc-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.cofd-npc-sheet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  min-width: 26px;
+  max-width: 26px;
+  height: 26px;
+  margin: 0 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cofd-npc-sheet-button:hover,
+.cofd-npc-sheet-button:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  outline: 1px solid currentColor;
+}
+
+.cofd-npc-sheet-button i {
+  margin: 0;
+  pointer-events: none;
+}
