@@ -1,0 +1,19 @@
+.cofd-npc-express .cofd-npc-preview {
+  max-block-size: 41vh;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+}
+
+.cofd-npc-express .cofd-npc-preview p {
+  margin: 0.4rem 0;
+}
+
+.cofd-npc-express .cofd-npc-preview ul {
+  margin-block: 0.5rem;
+}
+
+.cofd-npc-open {
+  flex-basis: 100%;
+}
