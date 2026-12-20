@@ -1,11 +1,11 @@
 {
   "id": "cofd-npc-express",
   "title": "CofD 2e — PNJ Express",
-  "description": "Crée des PNJ Foundry selon leur nature, leur puissance et un archétype spécialisé, avec les objets des Compendiums CofD FR.",
+  "description": "Crée des PNJ Foundry VTT (compatible v13 et v14) selon leur nature, leur puissance et un archétype spécialisé, avec les objets des Compendiums CofD FR.",
   "version": "1.11.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "13.351",
+    "verified": "14",
     "maximum": "14"
   },
   "relationships": {

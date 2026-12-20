@@ -1,6 +1,6 @@
 # CofD 2e — PNJ Express
 
-Module pour **Foundry VTT 13** et **Chronicles of Darkness 2e** (`mta` 0.18.0). **Les Compendiums CofD FR (`cofd-wtf-fr-compendia`) sont nécessaires.** PNJ Express et le Générateur de personnage CofD restent deux modules distincts. Le module Combat est facultatif.
+Module pour **Foundry VTT 13 et 14** et **Chronicles of Darkness 2e** (`mta` 0.18.0–0.19.3). **Les Compendiums CofD FR (`cofd-wtf-fr-compendia`) sont nécessaires.** PNJ Express et le Générateur de personnage CofD restent deux modules distincts. Le module Combat est facultatif.
 
 ## Installation (Foundry VTT)
 
