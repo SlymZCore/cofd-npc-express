@@ -2,6 +2,14 @@
 
 Module pour **Foundry VTT 13** et **Chronicles of Darkness 2e** (`mta` 0.18.0). **Les Compendiums CofD FR (`cofd-wtf-fr-compendia`) sont nécessaires.** PNJ Express et le Générateur de personnage CofD restent deux modules distincts. Le module Combat est facultatif.
 
+## Installation (Foundry VTT)
+
+Dans Foundry VTT, allez dans **Modules complémentaires → Installer un module**, puis collez cette URL de manifest :
+
+```
+https://github.com/SlymZCore/cofd-npc-express/releases/latest/download/module.json
+```
+
 ## Utilisation
 
 Activez **CofD 2e — PNJ Express** et **CofD / Werewolf / Vampire / Mage / Demon — Compendiums FR**. La synchronisation du compendium au chargement du monde rend ses entrées disponibles à la génération. Si Foundry était déjà lancé pendant la mise à jour des fichiers, redémarrez son serveur.
