@@ -2,7 +2,7 @@
   "id": "cofd-npc-express",
   "title": "CofD 2e — PNJ Express",
   "description": "Crée des PNJ Foundry selon leur nature, leur puissance et un archétype spécialisé, avec les objets des Compendiums CofD FR.",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -37,5 +37,5 @@
   ],
   "url": "https://github.com/SlymZCore/cofd-npc-express",
   "manifest": "https://github.com/SlymZCore/cofd-npc-express/releases/latest/download/module.json",
-  "download": "https://github.com/SlymZCore/cofd-npc-express/releases/download/v1.10.2/cofd-npc-express.zip"
+  "download": "https://github.com/SlymZCore/cofd-npc-express/releases/download/v1.11.0/cofd-npc-express.zip"
 }

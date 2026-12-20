@@ -1,6 +1,6 @@
 const PACK_MODULE = "cofd-wtf-fr-compendia";
 const NPC_MODULE = "cofd-npc-express";
-const PACK_IDS = ["cofd-book", "wtf-book", "vtr-book", "mta-book", "dtd-book"];
+const PACK_IDS = ["cofd-book", "wtf-book", "hurt-locker-book", "vtr-book", "mta-book", "dtd-book"];
 const flagPath = `flags.${PACK_MODULE}.key`;
 const getKey = entry => entry.flags?.[PACK_MODULE]?.key;
 
