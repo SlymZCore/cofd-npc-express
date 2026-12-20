@@ -231,21 +231,23 @@ async function openGenerator(targetActor = null) {
     const choice = await foundry.applications.api.DialogV2.wait({
       window: { title: targetActor ? `PNJ Express — ${targetActor.name}` : "PNJ Express" },
       position: { width: 580 },
-      classes: ["cofd-npc-express"],
+      classes: ["cofd-npc-express", "mta-sheet", "dialogue"],
       rejectClose: false,
       content: `
         ${hint}
-        ${select("Nature", "nature", optionsContent(natures, initial.nature))}
-        ${select("Puissance", "tier", optionsContent(tiers, initial.tier))}
-        ${select(GROUP_FIELD_LABELS[initial.nature] ?? "Famille d’archétypes", "archetypeFamily", familyOptions(initial.nature))}
-        ${select("Archétype", "archetype", groupedOptions(archetypeGroupsFor(initial.nature), initial.archetype))}
-        ${select("Origine du nom", "nameOrigin", optionsContent(NAME_ORIGINS, initial.nameOrigin))}
-        <label class="form-group"><span>Nom (facultatif)</span><input name="name" type="text" maxlength="100" value="${escape(initial.name)}" placeholder="${namePlaceholder}"></label>
-        <button type="button" class="cofd-npc-variant"><i class="fa-solid fa-shuffle" inert></i> Autre variante</button>
+        <div class="cofd-npc-fields">
+          ${select("Nature", "nature", optionsContent(natures, initial.nature))}
+          ${select("Puissance", "tier", optionsContent(tiers, initial.tier))}
+          ${select(GROUP_FIELD_LABELS[initial.nature] ?? "Famille d’archétypes", "archetypeFamily", familyOptions(initial.nature))}
+          ${select("Archétype", "archetype", groupedOptions(archetypeGroupsFor(initial.nature), initial.archetype))}
+          ${select("Origine du nom", "nameOrigin", optionsContent(NAME_ORIGINS, initial.nameOrigin))}
+          <label class="form-group"><span>Nom (facultatif)</span><input name="name" type="text" maxlength="100" value="${escape(initial.name)}" placeholder="${namePlaceholder}"></label>
+        </div>
+        <button type="button" class="cofd-npc-variant stoneButton"><i class="fa-solid fa-shuffle" inert></i> Autre variante</button>
         <section class="cofd-npc-preview" aria-live="polite"></section>`,
       buttons: [
-        { action: "create", label: targetActor ? "Appliquer" : "Créer", default: true, callback: (_event, button) => ({ ...readOptions(button.form), seed }) },
-        { action: "cancel", label: "Annuler" }
+        { action: "create", label: targetActor ? "Appliquer" : "Créer", class: "stoneButton green", default: true, callback: (_event, button) => ({ ...readOptions(button.form), seed }) },
+        { action: "cancel", label: "Annuler", class: "stoneButton" }
       ],
       render: (_event, dialog) => {
         const form = dialog.element.querySelector("form");
