@@ -49,7 +49,26 @@ export const SIGNATURE_TITLES = {
   "first-charge": "Guetteur du premier barrage|Héraut de la charge|Bélier de la Chasse|Pisteur des lignes rompues|Préparateur du premier engagement",
   "duel-ground": "Observateur du cercle de duel|Garant de l’affrontement|Griffe de la frontière|Guetteur des témoins du duel|Maître du terrain convenu",
   "last-retreat": "Lecteur des signes de rupture|Porte-voix du repli|Dernier rempart de la pleine lune|Guide de l’arrière-garde|Intendant du repli sous la Lune",
-  "blood-rage": "Guetteur de la rage montante|Voix avant le Kuruth|Garde du dernier sang-froid|Pisteur des alliés isolés|Préparateur du refuge de frénésie"
+  "blood-rage": "Guetteur de la rage montante|Voix avant le Kuruth|Garde du dernier sang-froid|Pisteur des alliés isolés|Préparateur du refuge de frénésie",
+  "mirror-house": "Œil des miroirs|Visage emprunté|Briseur de reflets|Ombre de la galerie|Tisseur de miroirs",
+  "voices-under-floor": "Écouteur sous les lattes|Voix du plancher|Main sous les planches|Rôdeur des vides sanitaires|Tisseur d’échos sourds",
+  "window-smoke": "Guetteur dans la fumée|Mirage de l’issue|Souffle d’asphyxie|Ombre des vitres noires|Tisseur de brouillard âcre",
+  "gnawing-stairs": "Œil du palier|Voix en haut des marches|Mâchoire de l’escalier|Rôdeur des contremarches|Tisseur de marches piégées",
+  "dark-lake": "Veilleur des eaux noires|Voix de la rive|Poigne des profondeurs|Ombre à fleur d’eau|Tisseur de remous",
+  "hushed-door": "Écouteur du silence|Tentateur du seuil muet|Verrou sans voix|Ombre derrière le battant|Tisseur du seuil silencieux",
+  "night-market": "Guetteur des étals noirs|Marchand de souhaits|Percepteur d’âmes|Rôdeur des allées nocturnes|Tisseur de marchés maudits",
+  "false-medicine": "Diagnosticien de l’effroi|Apothicaire d’amertume|Dose mortelle|Rôdeur d’infirmerie|Tisseur de faux remèdes",
+  "footsteps-roof": "Guetteur des combles|Voix du grenier|Poids au-dessus des poutres|Coureur des plafonds|Tisseur des faux plafonds",
+  "stairs-eyes": "Regard de la cage d’escalier|Faux voisin du palier|Barrage du dernier étage|Ombre des rampes|Tisseur de paliers sans fin",
+  "broken-doorbell": "Guetteur du perron|Visiteur de trois heures|Assaut sur le seuil|Rôdeur de l’interphone|Tisseur de faux appels",
+  "cinder-child": "Regard dans la suie|Appel d’enfant en cendres|Étreinte de braises|Ombre des décombres|Tisseur de fumée chaude",
+  gnats: "Bourdonnement d’alerte|Murmure de l’essaim|Essaim étouffant|Nuée des interstices|Tisseur de pièces closes",
+  "borrowed-parent": "Regard de l’intrus familial|Faux proche souriant|Main froide du foyer|Ombre du couloir familier|Tisseur de souvenirs creux",
+  "street-dog-master": "Guetteur de la meute errante|Voix des chiens perdus|Croc de la meute noire|Rôdeur des terrains vagues|Tisseur de pistes sans issue",
+  "nameless-call": "Lecteur des noms tus|Voix au bout du fil|Appel qui paralyse|Ombre des vieux secrets|Tisseur de fausses confidences",
+  "same-fight": "Guetteur de la faille|Provocateur du duel sans fin|Revenant du ring|Rôdeur de la revanche|Tisseur de boucles sanglantes",
+  "sealed-parking": "Œil du sous-sol noir|Voix entre les piliers|Embuscade des rampes|Ombre hors des phares|Tisseur de niveaux fermés",
+  "borrowed-will": "Guetteur des regrets|Idole des vies promises|Geôlier des vœux|Ombre des faux choix|Tisseur de destins volés"
 };
 import { MORTAL_TITLES } from "./mortal-archetype-titles.mjs";
 

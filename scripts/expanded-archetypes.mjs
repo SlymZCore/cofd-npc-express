@@ -83,7 +83,7 @@ const roles = {
   nightmare: [
     ["Guetteur de signes", "investigator", "wits", "investigation", "Apprendre ce que la victime redoute en silence"],
     ["Tentateur", "broker", "manipulation", "subterfuge", "Obtenir une invitation en jouant sur une faiblesse"],
-    ["Exécuteur du cauchemar", "enforcer", "strength", "brawl", "Couper la retraite au moment de la panique"],
+    ["Exécuteur", "enforcer", "strength", "brawl", "Couper la retraite au moment de la panique"],
     ["Traqueur", "predator", "dexterity", "stealth", "Faire sentir sa présence en restant hors de vue"],
     ["Tisseur de pièges", "occultist", "resolve", "occult", "Maintenir le décor du cauchemar jusqu’au piège"]
   ]
