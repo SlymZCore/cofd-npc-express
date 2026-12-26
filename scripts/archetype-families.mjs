@@ -11,7 +11,8 @@ const missions = {
 const nightmares = {
   stalker: "Traques", house: "Lieux impossibles", mimic: "Impostures", beast: "Prédateurs", hypnotist: "Emprises",
   swarm: "Nuées et essaims", toxic: "Contaminations", mist: "Brumes et ombres", miracle: "Marchés et tentations",
-  crawler: "Pièges et entraves", flame: "Feu et chaleur", surprise: "Apparitions soudaines", immortal: "Menaces qui reviennent"
+  crawler: "Pièges et entraves", flame: "Feu et chaleur", surprise: "Apparitions soudaines", immortal: "Menaces qui reviennent",
+  cryptid: "Cryptides", legend: "Légendes urbaines"
 };
 
 const civilianGroups = {

@@ -523,7 +523,7 @@ function createMote(data, role) {
 function createNightmare(data, role, index, random) {
   const [profile, best, general, worst, will, powerBudget] = index < 2 ? ["Minion", 5, 2, 0, 2, 3] :
     index < 4 ? ["Horde", 7, 3, 1, 3, 5] : ["LoneTerror", 10, 5, 2, 6, 7];
-  const specialty = NIGHTMARE_SPECIALTIES[role.variant];
+  const specialty = role.dread ?? NIGHTMARE_SPECIALTIES[role.variant];
   const baseAttack = ["combat", "hunt"].includes(role.family);
   const reserve = {
     social: ["eye", "gaze", "skin", "entrance", "chameleon"],
@@ -535,7 +535,9 @@ function createNightmare(data, role, index, random) {
     support: ["home", "eye", "snare", "chameleon", "shock"]
   };
   const themed = specialty ?? [baseAttack ? "claws" : "eye", "entrance", "maze"];
-  const required = themed.includes("claws") ? [themed[0], "claws"] : themed.slice(0, 1);
+  const required = role.dread
+    ? themed.slice(0, Math.min(3, powerBudget))
+    : themed.includes("claws") ? [themed[0], "claws"] : themed.slice(0, 1);
   const candidates = [...new Set([...themed, ...reserve[role.family], "senses", "entrance", "eye", "snare", "chameleon", "home"])]
     .filter(key => !required.includes(key));
   const dreadPowers = [...new Set([...required, ...variedOrder(candidates, random,

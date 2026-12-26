@@ -105,5 +105,7 @@ export const NIGHTMARE_SPECIALTIES = {
   crawler: ["wall", "snare", "claws"],
   flame: ["fire", "shock", "entrance"],
   surprise: ["entrance", "shock", "gaze"],
-  immortal: ["unbreakable", "shock", "claws"]
+  immortal: ["unbreakable", "shock", "claws"],
+  cryptid: ["claws", "senses", "chameleon"],
+  legend: ["entrance", "gaze", "eye"]
 };
