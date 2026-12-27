@@ -17,12 +17,12 @@ const nightmares = {
 
 const civilianGroups = {
   mortal: {
-    "Commerce et services": "food-market night-bakery boarding-house laundry shopkeeper caretaker",
-    "Transports et terrain": "waterfront subway night-bus campground courier driver ranger",
-    "Culture et médias": "public-library cinema community-radio local-newspaper reporter photographer restorer stagehand",
-    "Santé et entraide": "animal-shelter street-kitchen youth-center pharmacy funeral-home coroner paramedic reach-out",
-    "Institutions et sécurité": "civil-records lawyer officer security activist street-witness social-engineer",
-    "Artisanat et technique": "garage electrical-shop locksmith lab-analyst"
+    "Commerce et services": "food-market night-bakery boarding-house laundry shopkeeper caretaker coffee-shop real-estate retail-store beauty-salon",
+    "Transports et terrain": "waterfront subway night-bus campground courier driver ranger railway airport freight maritime",
+    "Culture et médias": "public-library cinema community-radio local-newspaper reporter photographer restorer stagehand university theater-music publishing heritage",
+    "Santé et entraide": "animal-shelter street-kitchen youth-center pharmacy funeral-home coroner paramedic reach-out hospital dental-care mental-care fire-rescue",
+    "Institutions et sécurité": "civil-records lawyer officer security activist street-witness social-engineer justice defense finance public-office",
+    "Artisanat et technique": "garage electrical-shop locksmith lab-analyst construction wood-metal engineering digital-craft"
   },
   hunter: {
     "Prédateurs et territoires": "drained-victims eaten-block werewolf-clues forest-calls blood-investigator cell-scout",
