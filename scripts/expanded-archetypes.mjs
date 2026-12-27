@@ -143,7 +143,14 @@ const backgrounds = {
     ["drug-trade", "Trafic de stupéfiants", "wits", "streetwise", "Écouler la marchandise en repérant les civils et la police", "Protéger le point de deal et la recette du soir."],
     ["organized-crime", "Crime organisé", "manipulation", "persuasion", "Faire comprendre le prix d’une dette sans hausser le ton", "Préserver les affaires de l’organisation et faire taire les témoins."],
     ["black-market", "Marché noir", "intelligence", "subterfuge", "Livrer une marchandise illégale sans laisser de trace", "Encaisser le paiement et couper tout lien avec l’acheteur."],
-    ["urban-predators", "Bas-fonds et menaces", "manipulation", "subterfuge", "Piéger une cible vulnérable avant qu’elle ne comprenne", "Tirer profit du chaos ou accomplir son obsession."]
+    ["urban-predators", "Bas-fonds et menaces", "manipulation", "subterfuge", "Piéger une cible vulnérable avant qu’elle ne comprenne", "Tirer profit du chaos ou accomplir son obsession."],
+    ["occult-seers", "Voyance et spiritisme", "wits", "occult", "Capter un présage ou lire les tourments d’un client", "Gagner sa vie entre intuition réelle et mise en scène."],
+    ["occult-practitioners", "Pratiques occultes", "intelligence", "occult", "Reconnaître un symbole ancien ou improviser un rituel de protection", "Repousser ou maîtriser des forces qui le dépassent."],
+    ["occult-fringe", "Marges ésotériques", "wits", "investigation", "Remonter la piste d’un phénomène étrange ou d’une relique", "Prouver l’existence de l’invisible ou en tirer profit."],
+    ["adult-work", "Charme et travail du sexe", "presence", "persuasion", "Séduire un client et obtenir ses confidences sans baisser sa garde", "Protéger son indépendance, son argent et sa sécurité."],
+    ["nightlife-clubs", "Vie nocturne", "wits", "socialize", "Lire l’ambiance d’une salle bondée avant qu’un incident éclate", "Faire tourner la nuit et gérer les clients difficiles."],
+    ["gambling-vice", "Jeux et vices clandestins", "manipulation", "streetwise", "Tenir les paris et repérer un tricheur ou un indicateur", "Encaisser sa part sans attirer la descente de police."],
+    ["shady-professions", "Zones grises", "manipulation", "subterfuge", "Effacer une trace gênante ou monnayer un secret compromettant", "Vendre ses services au plus offrant sans se faire prendre."]
   ],
   hunter: [
     ["drained-victims", "Disparitions liées à la Vitae", "intelligence", "medicine", "Repérer une perte de sang difficile à expliquer", "Retrouver une personne avant son prochain rendez-vous nocturne."],

@@ -23,7 +23,9 @@ const civilianGroups = {
     "Santé et entraide": "animal-shelter street-kitchen youth-center pharmacy funeral-home coroner paramedic reach-out hospital dental-care mental-care fire-rescue",
     "Institutions et sécurité": "civil-records lawyer officer security activist street-witness social-engineer justice defense finance public-office",
     "Artisanat et technique": "garage electrical-shop locksmith lab-analyst construction wood-metal engineering digital-craft",
-    "Antagonistes et bas-fonds": "street-crime gang-crew drug-trade organized-crime black-market urban-predators"
+    "Antagonistes et bas-fonds": "street-crime gang-crew drug-trade organized-crime black-market urban-predators",
+    "Occulte et ésotérisme": "occult-seers occult-practitioners occult-fringe",
+    "Nuit, charme et zones grises": "adult-work nightlife-clubs gambling-vice shady-professions"
   },
   hunter: {
     "Prédateurs et territoires": "drained-victims eaten-block werewolf-clues forest-calls blood-investigator cell-scout",
