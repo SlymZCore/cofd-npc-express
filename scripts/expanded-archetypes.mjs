@@ -137,7 +137,13 @@ const backgrounds = {
     ["construction", "Chantier et bâtiment", "strength", "crafts", "Monter ou réparer un ouvrage solide dans les règles de l’art", "Livrer le chantier à temps et en sécurité."],
     ["wood-metal", "Artisanat d’atelier", "dexterity", "crafts", "Façonner une pièce sur mesure avec précision", "Honorer son savoir-faire et ses commandes."],
     ["engineering", "Ingénierie et travaux", "intelligence", "science", "Calculer la résistance d’une structure et coordonner les équipes", "Garantir la fiabilité de l’ouvrage sur le long terme."],
-    ["digital-craft", "Numérique et précision", "intelligence", "computer", "Diagnostiquer un bug complexe ou réparer un mécanisme fin", "Maintenir les systèmes en état de marche."]
+    ["digital-craft", "Numérique et précision", "intelligence", "computer", "Diagnostiquer un bug complexe ou réparer un mécanisme fin", "Maintenir les systèmes en état de marche."],
+    ["street-crime", "Petite délinquance", "dexterity", "larceny", "Détourner l’attention d’une cible et disparaître dans la foule", "Faire un coup rapide sans se faire coincer par la police."],
+    ["gang-crew", "Gang de quartier", "presence", "intimidation", "Imposer la loi du gang sur un coin de rue", "Défendre le territoire du gang et sa réputation."],
+    ["drug-trade", "Trafic de stupéfiants", "wits", "streetwise", "Écouler la marchandise en repérant les civils et la police", "Protéger le point de deal et la recette du soir."],
+    ["organized-crime", "Crime organisé", "manipulation", "persuasion", "Faire comprendre le prix d’une dette sans hausser le ton", "Préserver les affaires de l’organisation et faire taire les témoins."],
+    ["black-market", "Marché noir", "intelligence", "subterfuge", "Livrer une marchandise illégale sans laisser de trace", "Encaisser le paiement et couper tout lien avec l’acheteur."],
+    ["urban-predators", "Bas-fonds et menaces", "manipulation", "subterfuge", "Piéger une cible vulnérable avant qu’elle ne comprenne", "Tirer profit du chaos ou accomplir son obsession."]
   ],
   hunter: [
     ["drained-victims", "Disparitions liées à la Vitae", "intelligence", "medicine", "Repérer une perte de sang difficile à expliquer", "Retrouver une personne avant son prochain rendez-vous nocturne."],
