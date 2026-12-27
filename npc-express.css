@@ -95,6 +95,99 @@
   color: var(--color-header-table-first, #c18b5a);
 }
 
+.cofd-npc-express .cofd-npc-combobox {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.cofd-npc-express .cofd-npc-combobox-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cofd-npc-express .cofd-npc-archetype-search {
+  padding-right: 1.75rem;
+}
+
+.cofd-npc-express .cofd-npc-combobox-clear {
+  position: absolute;
+  right: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-dim, #ffffffb8);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cofd-npc-express .cofd-npc-combobox-clear:hover,
+.cofd-npc-express .cofd-npc-combobox-clear:focus-visible {
+  color: var(--color-active, #d59861e6);
+  box-shadow: none;
+}
+
+.cofd-npc-express .cofd-npc-combobox-list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 2px);
+  z-index: 60;
+  max-block-size: 16rem;
+  overflow-y: auto;
+  background: var(--background-sheet-0, #111111);
+  border: var(--border-input-active, 1px ridge #d59861e6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+}
+
+.cofd-npc-express .cofd-npc-combobox-list[hidden] {
+  display: none;
+}
+
+.cofd-npc-express .cofd-npc-combobox-group {
+  padding: 0.3rem 0.55rem 0.2rem;
+  background: var(--background-sheet-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-header-table-first, #c18b5a);
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cofd-npc-express .cofd-npc-combobox-group:first-child {
+  border-top: none;
+}
+
+.cofd-npc-express .cofd-npc-combobox-option {
+  padding: 0.3rem 0.65rem;
+  color: var(--color-text-main, #ffffff);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.cofd-npc-express .cofd-npc-combobox-option:hover,
+.cofd-npc-express .cofd-npc-combobox-option.is-active {
+  background: var(--background-input-active, #4e3a28e6);
+  border-left-color: var(--color-active, #d59861e6);
+}
+
+.cofd-npc-express .cofd-npc-combobox-option.is-selected {
+  color: var(--color-header-table, #f0f0e0);
+  font-weight: 600;
+}
+
+.cofd-npc-express .cofd-npc-combobox-empty {
+  padding: 0.55rem 0.65rem;
+  color: var(--color-text-dim, #ffffffb8);
+  font-style: italic;
+}
+
 .cofd-npc-express .cofd-npc-variant,
 .cofd-npc-express .form-footer button {
   background: var(--background-button);

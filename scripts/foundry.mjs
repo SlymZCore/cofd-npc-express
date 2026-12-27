@@ -110,6 +110,40 @@ function familyOptions(nature) {
   return optionsContent({ all: "Toutes les familles", ...archetypeFamiliesFor(nature) }, "all");
 }
 
+function normalizeSearch(value) {
+  return String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+}
+
+function flattenGroups(groups) {
+  return groups.flatMap(({ label, choices }) =>
+    Object.entries(choices).map(([id, role]) => ({
+      id,
+      label: role.label ?? role,
+      group: label,
+      search: normalizeSearch(`${role.label ?? role} ${label}`)
+    })));
+}
+
+function renderComboboxList(listEl, entries, selectedId, activeIndex) {
+  if (!entries.length) {
+    listEl.innerHTML = `<div class="cofd-npc-combobox-empty">Aucun archétype correspondant</div>`;
+    return;
+  }
+  let html = "";
+  let currentGroup = null;
+  entries.forEach((entry, idx) => {
+    if (entry.group !== currentGroup) {
+      currentGroup = entry.group;
+      html += `<div class="cofd-npc-combobox-group">${escape(currentGroup)}</div>`;
+    }
+    const classes = ["cofd-npc-combobox-option"];
+    if (entry.id === selectedId) classes.push("is-selected");
+    if (idx === activeIndex) classes.push("is-active");
+    html += `<div class="${classes.join(" ")}" role="option" data-id="${escape(entry.id)}" data-index="${idx}" aria-selected="${entry.id === selectedId}">${escape(entry.label)}</div>`;
+  });
+  listEl.innerHTML = html;
+}
+
 function select(label, field, options) {
   return `<label class="form-group"><span>${label}</span><select name="${field}">
     ${options}</select></label>`;
@@ -227,6 +261,8 @@ async function openGenerator(targetActor = null) {
     const hint = targetActor
       ? `<p class="cofd-npc-hint">Remplace les traits, objets et notes de cette fiche (le portrait et le token sont conservés).</p>`
       : "";
+    const initialGroups = archetypeGroupsFor(initial.nature);
+    const initialArchetypeLabel = archetypeFor(initial.nature, initial.archetype)?.label ?? "";
     let seed = Math.floor(Math.random() * 4294967296);
     const choice = await foundry.applications.api.DialogV2.wait({
       window: { title: targetActor ? `PNJ Express — ${targetActor.name}` : "PNJ Express" },
@@ -239,7 +275,17 @@ async function openGenerator(targetActor = null) {
           ${select("Nature", "nature", optionsContent(natures, initial.nature))}
           ${select("Puissance", "tier", optionsContent(tiers, initial.tier))}
           ${select(GROUP_FIELD_LABELS[initial.nature] ?? "Famille d’archétypes", "archetypeFamily", familyOptions(initial.nature))}
-          ${select("Archétype", "archetype", groupedOptions(archetypeGroupsFor(initial.nature), initial.archetype))}
+          <div class="form-group cofd-npc-archetype-row">
+            <span>Archétype</span>
+            <div class="cofd-npc-combobox">
+              <input type="hidden" name="archetype" value="${escape(initial.archetype)}">
+              <div class="cofd-npc-combobox-input">
+                <input type="text" class="cofd-npc-archetype-search" value="${escape(initialArchetypeLabel)}" placeholder="Rechercher un archétype…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false">
+                <button type="button" class="cofd-npc-combobox-clear" title="Effacer et tout afficher" aria-label="Effacer"><i class="fa-solid fa-xmark" inert></i></button>
+              </div>
+              <div class="cofd-npc-combobox-list" role="listbox" hidden></div>
+            </div>
+          </div>
           ${select("Origine du nom", "nameOrigin", optionsContent(NAME_ORIGINS, initial.nameOrigin))}
           <label class="form-group"><span>Nom (facultatif)</span><input name="name" type="text" maxlength="100" value="${escape(initial.name)}" placeholder="${namePlaceholder}"></label>
         </div>
@@ -257,20 +303,135 @@ async function openGenerator(targetActor = null) {
         const archetype = form.elements.namedItem("archetype");
         const family = form.elements.namedItem("archetypeFamily");
         const familyLabel = family.parentElement.querySelector("span");
+        const combobox = form.querySelector(".cofd-npc-combobox");
+        const searchInput = combobox.querySelector(".cofd-npc-archetype-search");
+        const clearButton = combobox.querySelector(".cofd-npc-combobox-clear");
+        const listEl = combobox.querySelector(".cofd-npc-combobox-list");
+
+        let allEntries = flattenGroups(initialGroups);
+        let filteredEntries = allEntries;
+        let activeIndex = -1;
+        let isOpen = false;
+
+        const labelForId = id => allEntries.find(entry => entry.id === id)?.label ?? "";
+
         const refresh = () => {
           preview.innerHTML = summaryContent(generateNPC({ ...readOptions(form), seed }));
         };
+
+        const openList = (query = "") => {
+          const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+          filteredEntries = terms.length
+            ? allEntries.filter(entry => terms.every(term => entry.search.includes(term)))
+            : allEntries;
+          activeIndex = terms.length
+            ? (filteredEntries.length ? 0 : -1)
+            : Math.max(0, filteredEntries.findIndex(entry => entry.id === archetype.value));
+          renderComboboxList(listEl, filteredEntries, archetype.value, activeIndex);
+          listEl.hidden = false;
+          isOpen = true;
+          searchInput.setAttribute("aria-expanded", "true");
+          const activeEl = listEl.querySelector(".is-active, .is-selected");
+          activeEl?.scrollIntoView({ block: "nearest" });
+        };
+
+        const closeList = (restoreLabel = true) => {
+          listEl.hidden = true;
+          isOpen = false;
+          searchInput.setAttribute("aria-expanded", "false");
+          if (restoreLabel) searchInput.value = labelForId(archetype.value);
+        };
+
+        const selectEntry = entry => {
+          if (!entry) return;
+          archetype.value = entry.id;
+          searchInput.value = entry.label;
+          closeList(false);
+          refresh();
+        };
+
+        const syncEntries = preferredId => {
+          allEntries = flattenGroups(archetypeGroupsFor(nature.value, family.value));
+          const chosen = allEntries.find(entry => entry.id === preferredId) ?? allEntries[0];
+          if (chosen) {
+            archetype.value = chosen.id;
+            searchInput.value = chosen.label;
+          }
+          closeList(false);
+        };
+
+        searchInput.addEventListener("focus", () => {
+          searchInput.select();
+          openList("");
+        });
+        searchInput.addEventListener("click", () => {
+          if (!isOpen) openList("");
+        });
+        searchInput.addEventListener("input", () => {
+          openList(searchInput.value);
+        });
+        searchInput.addEventListener("keydown", event => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            if (!isOpen) { openList(searchInput.value); return; }
+            if (filteredEntries.length) {
+              activeIndex = (activeIndex + 1) % filteredEntries.length;
+              renderComboboxList(listEl, filteredEntries, archetype.value, activeIndex);
+              listEl.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+            }
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            if (!isOpen) { openList(searchInput.value); return; }
+            if (filteredEntries.length) {
+              activeIndex = (activeIndex - 1 + filteredEntries.length) % filteredEntries.length;
+              renderComboboxList(listEl, filteredEntries, archetype.value, activeIndex);
+              listEl.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+            }
+          } else if (event.key === "Enter" && isOpen) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (filteredEntries[activeIndex]) selectEntry(filteredEntries[activeIndex]);
+            else if (filteredEntries[0]) selectEntry(filteredEntries[0]);
+            else closeList(true);
+          } else if (event.key === "Escape" && isOpen) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeList(true);
+          }
+        });
+        searchInput.addEventListener("blur", () => {
+          setTimeout(() => {
+            if (!combobox.contains(document.activeElement)) closeList(true);
+          }, 0);
+        });
+        listEl.addEventListener("mousedown", event => {
+          event.preventDefault();
+          const option = event.target.closest(".cofd-npc-combobox-option");
+          if (!option) return;
+          const entry = filteredEntries[Number(option.dataset.index)];
+          selectEntry(entry);
+        });
+        clearButton.addEventListener("mousedown", event => {
+          event.preventDefault();
+          searchInput.value = "";
+          searchInput.focus();
+          openList("");
+        });
+
         nature.addEventListener("change", () => {
           const powers = tiersForActorType(nature.value, actorType);
           tier.innerHTML = optionsContent(powers, defaultTierFor(nature.value, actorType, tier.value));
           family.innerHTML = familyOptions(nature.value);
           familyLabel.textContent = GROUP_FIELD_LABELS[nature.value] ?? "Famille d’archétypes";
-          archetype.innerHTML = groupedOptions(archetypeGroupsFor(nature.value), defaultArchetype(nature.value));
+          syncEntries(defaultArchetype(nature.value));
         });
         family.addEventListener("change", () => {
-          archetype.innerHTML = groupedOptions(archetypeGroupsFor(nature.value, family.value), archetype.value);
+          syncEntries(archetype.value);
         });
-        form.addEventListener("change", refresh);
+        form.addEventListener("change", event => {
+          if (event.target === searchInput) return;
+          refresh();
+        });
         form.querySelector(".cofd-npc-variant").addEventListener("click", () => {
           seed = (seed + 0x9e3779b9) >>> 0;
           refresh();
