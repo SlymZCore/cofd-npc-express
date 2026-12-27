@@ -9,7 +9,7 @@ const frenchOrder = new Intl.Collator("fr");
 // common profile provides secondary competencies, equipment and retreat logic.
 const rows = {
   mortal: [
-    ["street-witness", "Témoin de rue", "witness", ["wits", "streetwise", "Repérer les habitudes du quartier"], ["composure", "empathy", "Se faire écouter sans attirer l’attention"]],
+    ["street-witness", "Facteur", "witness", ["wits", "streetwise", "Repérer les habitudes du quartier"], ["composure", "empathy", "Se faire écouter sans attirer l’attention"]],
     ["caretaker", "Concierge d’immeuble", "witness", ["wits", "investigation", "Repérer un passage inhabituel"], ["intelligence", "crafts", "Rétablir l’accès à un local"]],
     ["shopkeeper", "Commerçant de nuit", "broker", ["manipulation", "persuasion", "Marchander sans perdre le client"], ["wits", "streetwise", "Reconnaître les habitués de nuit"]],
     ["reporter", "Journaliste d’enquête", "investigator", ["intelligence", "investigation", "Recouper des témoignages"], ["presence", "expression", "Publier un récit convaincant"]],
@@ -18,13 +18,13 @@ const rows = {
     ["coroner", "Médecin légiste", "medic", ["intelligence", "medicine", "Établir la cause d’un décès"], ["wits", "investigation", "Préserver les indices sur un corps"]],
     ["paramedic", "Secouriste", "medic", ["wits", "medicine", "Trier les blessés à l’arrivée"], ["stamina", "athletics", "Évacuer un blessé à pied"]],
     ["lawyer", "Avocat", "broker", ["intelligence", "academics", "Démonter un argument juridique"], ["presence", "persuasion", "Négocier un délai"]],
-    ["activist", "Organisateur de quartier", "leader", ["presence", "expression", "Mobiliser des voisins"], ["manipulation", "politics", "Négocier avec la mairie"]],
+    ["activist", "Syndicaliste", "leader", ["presence", "expression", "Mobiliser des voisins"], ["manipulation", "politics", "Négocier avec la mairie"]],
     ["officer", "Policier de patrouille", "soldier", ["wits", "investigation", "Évaluer une intervention"], ["presence", "persuasion", "Calmer une altercation"]],
     ["security", "Agent de sécurité", "bodyguard", ["wits", "investigation", "Surveiller des accès"], ["presence", "intimidation", "Faire respecter un périmètre"]],
     ["courier", "Coursier", "tracker", ["wits", "streetwise", "Trouver un itinéraire de secours"], ["dexterity", "athletics", "Passer avant la fermeture"]],
     ["driver", "Chauffeur indépendant", "technician", ["dexterity", "drive", "Semer un véhicule suiveur"], ["wits", "streetwise", "Lire la circulation de nuit"]],
     ["locksmith", "Serrurier", "infiltrator", ["dexterity", "larceny", "Examiner une serrure forcée"], ["intelligence", "crafts", "Fabriquer une pièce de remplacement"]],
-    ["social-engineer", "Escroc mondain", "broker", ["manipulation", "subterfuge", "Soutenir une couverture improvisée"], ["wits", "empathy", "Repérer une personne crédule"]],
+    ["social-engineer", "Commercial", "broker", ["manipulation", "subterfuge", "Soutenir une couverture improvisée"], ["wits", "empathy", "Repérer une personne crédule"]],
     ["stagehand", "Régisseur de théâtre", "technician", ["intelligence", "crafts", "Remettre une installation en service"], ["wits", "expression", "Coordonner les coulisses"]],
     ["ranger", "Garde forestier", "tracker", ["wits", "survival", "Lire des traces en forêt"], ["intelligence", "animalKen", "Reconnaître un animal dérangé"]],
     ["lab-analyst", "Analyste de laboratoire", "technician", ["intelligence", "science", "Identifier un échantillon"], ["resolve", "investigation", "Poursuivre un protocole minutieux"]],

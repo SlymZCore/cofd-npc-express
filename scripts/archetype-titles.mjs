@@ -1,7 +1,7 @@
 // The five titles on each line follow the role order in expanded-archetypes.
 export const SIGNATURE_TITLES = {
   ...MORTAL_TITLES,
-  "food-market": "Enquêteur des étals|Courtier du marché couvert|Rempart de la halle|Guetteur des arrière-boutiques|Régisseur des livraisons du marché",
+  "food-market": "Inspecteur sanitaire|Primeur|Boucher|Poissonnier|Grossiste alimentaire",
   "drained-victims": "Enquêteur des pertes de sang|Contact des témoins exsangues|Protecteur des donneurs involontaires|Filateur des buveurs nocturnes|Préparateur des refuges pour rescapés",
   "pack-dinner": "Observateur de la table de meute|Conciliateur du repas de meute|Protecteur du foyer commun|Éclaireur des convives attendus|Hôte des chasseurs rentrés",
   "day-rest": "Guetteur du sommeil diurne|Mandataire des dormeurs|Verrou de la chambre close|Éclaireur des abris du jour|Intendant avant le réveil",
