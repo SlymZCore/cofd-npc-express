@@ -460,8 +460,18 @@ const EPHEMERAL_AFFINITIES = {
 };
 const TIES = {
   ghost: ["Son ancrage se trouve dans un objet de son ancienne vie.", "Doit répondre lorsqu’on prononce son ancien nom.", "Un fragment de son premier tombeau."],
-  spirit: ["Une résonance locale lui fournit de l’Essence.", "Doit accepter une offrande en rapport avec son Influence.", "Un objet qui a servi à détruire une source de cette résonance."],
   angel: ["Une Infrastructure maintient sa mission active.", "Doit vérifier chaque interruption de sa mission.", "Un fragment de la première pièce remplacée de cette Infrastructure."]
+};
+
+// Ban and Bane of a spirit built from a common archetype, by the domain of its Influence.
+const SPIRIT_DOMAIN_TIES = {
+  social: ["Doit honorer le premier marché conclu par une poignée de main.", "L’encre d’un contrat rompu."],
+  investigation: ["Doit suivre jusqu’au bout la première piste qu’on lui montre.", "L’eau de Javel qui efface les traces."],
+  hunt: ["Doit renoncer à une proie qui cesse de fuir et lui fait face.", "Le fil de laiton d’un collet."],
+  combat: ["Doit relever le premier défi lancé en face.", "Le tissu d’un drapeau blanc."],
+  stealth: ["Doit se montrer à qui le désigne du doigt dans sa cachette.", "La lumière vive braquée sur lui."],
+  occult: ["Doit échanger un secret contre tout secret qu’on lui confie.", "La cire d’un sceau brisé."],
+  support: ["Doit protéger quiconque lui demande asile sans porter d’arme.", "Une lame qui a blessé la personne qu’elle devait défendre."]
 };
 
 function createEntity(data, nature, role, tier, random) {
@@ -479,16 +489,17 @@ function createEntity(data, nature, role, tier, random) {
     traits[chosen]++;
   }
   const { power, finesse, resistance } = traits;
-  const [source, bans, banes] = TIES[nature];
+  const [source, bans, banes] = nature === "spirit"
+    ? [null, ...(role.ban ? [role.ban, role.bane] : SPIRIT_DOMAIN_TIES[role.family])] : TIES[nature];
   const note = anchor ? `Ancrage proposé : ${anchor}.`
-    : role.ban ? `Résonance liée à son Influence (${influence}).` : source;
+    : source ?? `Résonance liée à son Influence (${influence}).`;
   data.system = {
     characterType: nature, characterVariant: nature,
     eph_physical: { power: makeTrait(power) }, eph_social: { finesse: makeTrait(finesse) },
     eph_mental: { resistance: makeTrait(resistance) }, eph_general: { rank: makeTrait(rank) },
     health: intactHealth(resistance + 5), essence: { max: maxEssence, value: Math.ceil(maxEssence * 0.75) },
     willpower: { max: Math.min(10, finesse + resistance), value: Math.min(tier.will, 10, finesse + resistance) },
-    bans: role.ban ?? bans, banes, essenceSource: note,
+    bans, banes, essenceSource: note,
     ...(anchor ? { fetterName: anchor } : {})
   };
   const secondary = [...new Set([...candidates.slice(1), ...Object.keys(NUMINA)])].filter(key => key !== candidates[0]);
@@ -503,7 +514,7 @@ function createEntity(data, nature, role, tier, random) {
     resolve: resistance, presence: power, manipulation: finesse, composure: resistance };
   return { actions: role.actions.map(goal => ({ label: goal.label, value: substitutions[goal.attribute] })),
     attack: { label: "Attaque physique d’entité", value: attack }, rank, resource: "Essence", note,
-    ...(role.ban ? { ban: role.ban } : {}) };
+    ...(nature === "spirit" ? { ban: bans, bane: banes } : {}) };
 }
 
 function createMote(data, role) {

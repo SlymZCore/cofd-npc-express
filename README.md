@@ -30,7 +30,7 @@ Les humains sont classés par **Milieu**, les chasseurs par **Dossier de la Veil
 
 Les autres natures utilisent leurs six paliers habituels, avec un palier propre aux esprits de rang 0. Les intitulés humains sont Figurant, Novice, Confirmé, Vétéran, Ancien et Légende. À puissance égale, un nécromancien médium Moros et un exorciste Moros ont des actions, des compétences et des sorts différents.
 
-Les esprits disposent aussi de **Muthra · Rang 0**, une fiche narrative à zéro en Attributs, avec 5 points d’Essence, sans Influence, Numina ni attaque. Elle dispose d’une case de Corpus pour la représenter dans Foundry. Viennent ensuite les Hursih et Hursah (Hursihim), les Ensih et Ensah (Ensihim), puis les Dihir (Dihim). Le tableau des rangs figure dans *Werewolf: The Forsaken* 2e, p. 183.
+Les esprits disposent aussi de **Muthra · Rang 0**, une fiche narrative à zéro en Attributs, avec 5 points d’Essence, sans Influence, Numina ni attaque. Elle dispose d’une case de Corpus pour la représenter dans Foundry. Viennent ensuite les Hursih et Hursah (Hursihim), les Ensih et Ensah (Ensihim), puis les Dihir (Dihim). Le tableau des rangs figure dans *Werewolf: The Forsaken* 2e, p. 183. Chaque archétype d’esprit actif possède un Interdit et un Fléau accordés à sa nature ; ils figurent dans l’aperçu, sur la fiche et dans les notes du MJ.
 
 Les figurants humains utilisent les fiches courtes et les objets de réserve de dés de `mta`. Les autres humains, chasseurs, goules, Sang-de-Loup, Uratha, vampires, mages et Déchus reçoivent une fiche de personnage. Le Sang-de-Loup utilise une fiche mortelle avec son Signe. Les fantômes, esprits et anges utilisent une fiche d’entité éphémère. Le Cauchemar bref dispose des profils Séide, Horde et Terreur solitaire.
 

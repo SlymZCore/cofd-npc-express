@@ -90,6 +90,7 @@ function summaryContent({ actor, summary }) {
     ${lists}
     ${summary.note ? `<p>${escape(summary.note)}</p>` : ""}
     ${summary.ban ? `<p><strong>Interdit</strong> · ${escape(summary.ban)}</p>` : ""}
+    ${summary.bane ? `<p><strong>Fléau</strong> · ${escape(summary.bane)}</p>` : ""}
     ${summary.motive ? `<p><strong>Objectif</strong> · ${escape(summary.motive)}</p>` : ""}
     ${summary.retreat ? `<p><strong>Repli</strong> · ${escape(summary.retreat)}</p>` : ""}`;
 }
@@ -163,6 +164,7 @@ function gmNotes({ actor, summary }) {
     `Santé ${actor.system.health.max} · Défense ${summary.defense} · Initiative ${summary.initiative}`,
     summary.note,
     summary.ban && `Interdit · ${summary.ban}`,
+    summary.bane && `Fléau · ${summary.bane}`,
     summary.motive && `Objectif · ${summary.motive}`,
     summary.retreat && `Repli · ${summary.retreat}`
   ].filter(Boolean).join("\n");

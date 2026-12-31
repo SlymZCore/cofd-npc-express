@@ -1,5 +1,5 @@
 import { ARCHETYPES, COMBAT } from "./archetypes.mjs";
-import { LEGACY_SPIRIT_FAMILIES, SPIRIT_FAMILIES, SPIRIT_PROFILES, SPIRIT_ROWS } from "./spirit-archetypes.mjs";
+import { LEGACY_SPIRIT_FAMILIES, LEGACY_SPIRIT_TIES, SPIRIT_FAMILIES, SPIRIT_PROFILES, SPIRIT_ROWS } from "./spirit-archetypes.mjs";
 import { EXPANDED_NATURES, PROFILE_GROUPS, expandedArchetypesFor } from "./expanded-archetypes.mjs";
 import { GROUP_FIELD_LABELS, natureFamily } from "./archetype-families.mjs";
 
@@ -354,13 +354,13 @@ for (const nature of ["vampire", "werewolf", "mage", "demon"]) {
 }
 
 for (const [family, ids] of Object.entries(LEGACY_SPIRIT_FAMILIES)) {
-  for (const id of ids) NATURE_ARCHETYPES.spirit[id].spiritFamily = family;
+  for (const id of ids) Object.assign(NATURE_ARCHETYPES.spirit[id], { spiritFamily: family }, LEGACY_SPIRIT_TIES[id]);
 }
 
-for (const [id, label, theme, profile, first, second, ban, family] of SPIRIT_ROWS) {
+for (const [id, label, theme, profile, first, second, ban, bane, family] of SPIRIT_ROWS) {
   const [base, emphasis, numina, firstTraits, secondTraits] = SPIRIT_PROFILES[profile];
   const [, role] = compile([id, label, base, [...firstTraits, first], [...secondTraits, second], null, theme]);
-  NATURE_ARCHETYPES.spirit[id] = { ...role, spiritFamily: family, entity: [emphasis, numina], ban };
+  NATURE_ARCHETYPES.spirit[id] = { ...role, spiritFamily: family, entity: [emphasis, numina], ban, bane };
 }
 
 for (const nature of EXPANDED_NATURES) {
